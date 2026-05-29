@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explorer's Guild™ — Young Adventurer Day Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Oswald:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* ── ROOT TOKENS ── */
+:root {
+  --bg:         #F5F0E8;
+  --bg-2:       #EDE6D8;
+  --surface:    #FDFAF4;
+  --surface-2:  #F5EFE3;
+  --surface-3:  #EDE5D4;
+  --border:     rgba(60,40,10,0.12);
+  --border-l:   rgba(60,40,10,0.07);
+  --text:       #1E1608;
+  --text-2:     #3D2E10;
+  --muted:      #8A7A5A;
+  --shadow-card: 0 1px 3px rgba(60,40,10,0.09), 0 8px 24px rgba(60,40,10,0.06);
+  --shadow:     0 4px 24px rgba(60,40,10,0.15);
+  --radius:     12px;
+  --radius-sm:  7px;
+
+  --green:      #2D7A3A;
+  --green-l:    #5EAD6B;
+  --green-d:    #1B5226;
+  --green-bg:   rgba(45,122,58,0.08);
+
+  --amber:      #C97A00;
+  --amber-l:    #F0AA3A;
+  --amber-d:    #8F5500;
+  --amber-bg:   rgba(201,122,0,0.09);
+
+  --navy:       #1C3A6E;
+  --navy-l:     #4A6FA5;
+  --navy-d:     #0E2245;
+  --navy-bg:    rgba(28,58,110,0.08);
+
+  --rust:       #B84A1C;
+  --rust-l:     #E07A4A;
+  --rust-d:     #7A2E0A;
+  --rust-bg:    rgba(184,74,28,0.08);
+}
+
+html[data-theme="dark"] {
+  --bg:         #0C0A06;
+  --bg-2:       #131009;
+  --surface:    #1A1710;
+  --surface-2:  #22201A;
+  --surface-3:  #2B2820;
+  --border:     rgba(255,240,200,0.09);
+  --border-l:   rgba(255,240,200,0.05);
+  --text:       #F2ECD8;
+  --text-2:     #D4C8A8;
+  --muted:      #8A7A5A;
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.4), 0 12px 40px rgba(0,0,0,0.3);
+  --shadow:     0 4px 24px rgba(0,0,0,0.55);
+
+  --green:      #3A9E4A;
+  --green-l:    #6DC47C;
+  --green-d:    #4EBE60;
+  --green-bg:   rgba(58,158,74,0.12);
+
+  --amber:      #D98A00;
+  --amber-l:    #FFBB4A;
+  --amber-d:    #FFD070;
+  --amber-bg:   rgba(217,138,0,0.11);
+
+  --navy:       #2E5CA8;
+  --navy-l:     #6A96DC;
+  --navy-d:     #4A7CC8;
+  --navy-bg:    rgba(46,92,168,0.14);
+
+  --rust:       #D05A28;
+  --rust-l:     #F08060;
+  --rust-d:     #E8704A;
+  --rust-bg:    rgba(208,90,40,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── ANIMATIONS ── */
+@keyframes compassFloat {
+  0%,100% { transform:translateY(0) rotate(-8deg) scale(1); filter:drop-shadow(0 4px 16px rgba(201,122,0,0.28)); }
+  50%      { transform:translateY(-14px) rotate(8deg) scale(1.08); filter:drop-shadow(0 8px 32px rgba(201,122,0,0.55)); }
+}
+@keyframes sparkle {
+  0%,100% { transform:scale(1) rotate(0deg); opacity:0.7; }
+  50%      { transform:scale(1.2) rotate(15deg); opacity:1; }
+}
+@keyframes mapSpin {
+  from { transform:translateY(-50%) rotate(0deg); }
+  to   { transform:translateY(-50%) rotate(360deg); }
+}
+@keyframes pageLoad {
+  from { opacity:0; transform:translateY(14px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes coverLoad {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes shimmer {
+  0%   { background-position:200% center; }
+  100% { background-position:-200% center; }
+}
+@keyframes checkPop {
+  0%  { transform:scale(0) rotate(-20deg); }
+  60% { transform:scale(1.3) rotate(4deg); }
+  100%{ transform:scale(1) rotate(0deg); }
+}
+@keyframes missionReveal {
+  from { filter:blur(8px);opacity:0;transform:scale(0.96); }
+  to   { filter:blur(0);opacity:1;transform:scale(1); }
+}
+@keyframes glow {
+  0%,100% { box-shadow:0 0 0 0 rgba(201,122,0,0.4); }
+  50%      { box-shadow:0 0 0 10px rgba(201,122,0,0); }
+}
+@keyframes stageBeam {
+  0%,100% { opacity:0.08; }
+  50%      { opacity:0.2; }
+}
+@keyframes slideIn {
+  from { opacity:0; transform:translateX(-12px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+@keyframes gradShift {
+  0%   { background-position:0% 50%; }
+  50%  { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+
+/* ── BODY ── */
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+  transition:background 0.45s ease, color 0.45s ease;
+}
+
+/* Parchment texture dots */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size:22px 22px;
+  pointer-events:none;
+  z-index:0;
+  opacity:0.5;
+  transition:opacity 0.45s;
+}
+
+/* ── COMMAND BAR ── */
+.command-bar {
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:200;
+  box-shadow:var(--shadow-card);
+  transition:background 0.45s, border-color 0.45s, box-shadow 0.45s;
+}
+.cb-inner { max-width:1100px; margin:0 auto; padding:0 20px; }
+.cb-top {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:9px 0 7px;
+  border-bottom:1px solid var(--border-l);
+}
+.cb-alert {
+  font-family:'Oswald',sans-serif;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:var(--muted);
+  flex:1;
+  transition:color 0.45s;
+}
+.cb-title {
+  font-family:'Abril Fatface',serif;
+  font-size:clamp(18px,3vw,28px);
+  color:var(--green);
+  text-align:center;
+  flex:0 1 auto;
+  line-height:1;
+}
+.cb-title span { color:var(--amber); }
+.cb-right {
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+}
+.cb-date {
+  font-family:'Oswald',sans-serif;
+  font-size:9px;
+  font-weight:500;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--muted);
+  transition:color 0.45s;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  position:relative;
+  width:44px;
+  height:22px;
+  border-radius:11px;
+  background:var(--surface-3);
+  border:1px solid var(--border);
+  cursor:pointer;
+  transition:background 0.3s, border-color 0.3s;
+  flex-shrink:0;
+}
+.theme-toggle::after {
+  content:'';
+  position:absolute;
+  top:3px;
+  left:3px;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:var(--amber);
+  transition:transform 0.3s ease, background 0.3s;
+  box-shadow:0 1px 4px rgba(0,0,0,0.15);
+}
+html[data-theme="dark"] .theme-toggle::after {
+  transform:translateX(22px);
+  background:var(--navy-l);
+}
+html[data-theme="dark"] .theme-toggle { background:var(--surface-2); }
+.toggle-icon {
+  font-size:9px;
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  pointer-events:none;
+}
+.toggle-icon.sun { left:4px; }
+.toggle-icon.moon { right:4px; }
+
+.cb-nav {
+  display:flex;
+  align-items:center;
+  gap:2px;
+  padding:6px 0;
+  flex-wrap:wrap;
+}
+.nav-btn {
+  font-family:'Oswald',sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:6px 13px;
+  background:transparent;
+  border:1px solid transparent;
+  color:var(--muted);
+  cursor:pointer;
+  transition:all 0.2s;
+  border-radius:var(--radius-sm);
+}
+.nav-btn:hover {
+  color:var(--green);
+  background:var(--green-bg);
+  border-color:rgba(45,122,58,0.2);
+}
+.nav-btn.active {
+  color:#fff;
+  background:var(--green);
+  border-color:var(--green);
+}
+html[data-theme="light"] .nav-btn.active { color:#fff; }
+.nav-sep { color:var(--border); font-size:11px; padding:0 2px; }
+.print-btn {
+  margin-left:auto;
+  font-family:'Oswald',sans-serif;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+  padding:7px 18px;
+  background:var(--amber);
+  border:none;
+  color:#1E1608;
+  cursor:pointer;
+  border-radius:var(--radius-sm);
+  transition:all 0.2s;
+  text-transform:uppercase;
+}
+.print-btn:hover { filter:brightness(1.08); transform:translateY(-1px); }
+
+/* ── PAGE ── */
+.page {
+  display:none;
+  max-width:980px;
+  margin:0 auto;
+  padding:30px 20px 80px;
+  position:relative;
+  z-index:1;
+  animation:pageLoad 0.4s ease-out both;
+}
+.page.active { display:block; }
+
+/* ── SECTION LABEL ── */
+.sec-label {
+  font-family:'Oswald',sans-serif;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  transition:color 0.45s;
+}
+.sec-label::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* ── GUILD CARD ── */
+.studio-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  margin-bottom:20px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:var(--shadow-card);
+  transition:background 0.45s, border-color 0.45s, box-shadow 0.45s;
+}
+.studio-card::before {
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  background:var(--card-accent,var(--green));
+  border-radius:var(--radius) var(--radius) 0 0;
+}
+.studio-card::after {
+  content:'';
+  position:absolute;
+  top:3px;right:12px;
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--card-accent,var(--green));
+  opacity:0.35;
+}
+
+.sc-header {
+  padding:20px 24px 14px;
+  border-bottom:1px solid var(--border-l);
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  position:relative;
+  overflow:hidden;
+}
+.sc-header::after {
+  content:attr(data-bg);
+  position:absolute;
+  right:-8px;
+  top:50%;
+  transform:translateY(-50%);
+  font-family:'Abril Fatface',serif;
+  font-size:66px;
+  color:var(--border);
+  pointer-events:none;
+  white-space:nowrap;
+  user-select:none;
+  opacity:0.7;
+}
+.sc-icon {
+  width:48px;height:48px;
+  border:2px solid var(--card-accent,var(--green));
+  border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;
+  flex-shrink:0;
+  background:var(--card-accent-bg,var(--green-bg));
+}
+.sc-eyebrow {
+  font-family:'Oswald',sans-serif;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--card-accent,var(--green));
+  margin-bottom:4px;
+}
+.sc-title {
+  font-family:'Abril Fatface',serif;
+  font-size:clamp(18px,2.8vw,26px);
+  color:var(--text);
+  line-height:1.1;
+  transition:color 0.45s;
+}
+.sc-sub {
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;
+  font-weight:300;
+  color:var(--muted);
+  margin-top:3px;
+  transition:color 0.45s;
+}
+.sc-body { padding:20px 24px; }
+
+/* ── QUEST STEP ── */
+.session-step {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px;
+  border:1px solid var(--border-l);
+  border-left:3px solid var(--card-accent,var(--green));
+  border-radius:var(--radius-sm);
+  margin-bottom:8px;
+  background:var(--surface-2);
+  cursor:pointer;
+  transition:all 0.25s;
+  position:relative;
+  overflow:hidden;
+}
+.session-step::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,transparent,rgba(45,122,58,0.04),transparent);
+  opacity:0;
+  transition:opacity 0.3s;
+}
+.session-step:hover::before { opacity:1; }
+.session-step:hover { background:var(--surface-3); }
+.session-step.played {
+  opacity:0.55;
+  background:var(--rust-bg);
+  border-left-color:var(--rust) !important;
+}
+.session-step.played .ss-name {
+  text-decoration:line-through;
+  text-decoration-color:var(--rust);
+}
+.ss-code {
+  font-family:'Oswald',sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:1px;
+  color:var(--card-accent,var(--green));
+  opacity:0.6;
+  min-width:36px;
+}
+.ss-icon { font-size:20px; flex-shrink:0; }
+.ss-body { flex:1; }
+.ss-name {
+  font-family:'Oswald',sans-serif;
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--text);
+  line-height:1.25;
+  transition:color 0.45s;
+}
+.ss-brief {
+  font-family:'DM Sans',sans-serif;
+  font-size:11px;
+  font-weight:300;
+  color:var(--muted);
+  margin-top:2px;
+  transition:color 0.45s;
+}
+.ss-note {
+  font-family:'Oswald',sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:1px;
+  color:var(--amber-d);
+  white-space:nowrap;
+}
+html[data-theme="dark"] .ss-note { color:var(--amber-l); }
+.ss-check {
+  width:24px;height:24px;
+  border:2px solid var(--card-accent,var(--green));
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;
+  flex-shrink:0;
+  transition:all 0.2s;
+}
+.session-step.played .ss-check {
+  background:var(--rust);
+  border-color:var(--rust);
+  color:#fff;
+  animation:checkPop 0.4s ease-out;
+}
+
+/* ── EXPEDITION METER ── */
+.stage-meter {
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:12px 16px;
+  transition:background 0.45s, border-color 0.45s;
+}
+.sm-label {
+  font-family:'Oswald',sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--text);
+  margin-bottom:8px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  transition:color 0.45s;
+}
+.sm-track {
+  background:var(--bg-2);
+  border-radius:99px;
+  height:10px;
+  overflow:hidden;
+}
+.sm-fill {
+  height:100%;
+  border-radius:99px;
+  transition:width 0.6s cubic-bezier(0.34,1.56,0.64,1);
+  background:linear-gradient(90deg,var(--green-d),var(--green),var(--amber-l));
+  background-size:200% 100%;
+  animation:shimmer 3s linear infinite;
+  position:relative;
+}
+.sm-fill::after {
+  content:'';
+  position:absolute;
+  top:0;right:0;
+  width:14px;height:100%;
+  background:rgba(255,255,255,0.5);
+  filter:blur(3px);
+}
+.sm-note-text {
+  font-family:'DM Sans',sans-serif;
+  font-size:10px;
+  font-weight:300;
+  color:var(--muted);
+  margin-top:6px;
+  transition:color 0.45s;
+}
+
+/* ── INTEL BOX ── */
+.intel-box {
+  background:var(--navy-bg);
+  border:1px solid rgba(28,58,110,0.18);
+  border-left:3px solid var(--navy);
+  border-radius:var(--radius-sm);
+  padding:12px 16px;
+  margin-bottom:16px;
+  transition:background 0.45s, border-color 0.45s;
+}
+.intel-label {
+  font-family:'Oswald',sans-serif;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--navy);
+  margin-bottom:5px;
+  transition:color 0.45s;
+}
+.intel-text {
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;
+  font-weight:300;
+  color:var(--text-2);
+  line-height:1.7;
+  transition:color 0.45s;
+}
+
+/* ── FIELD INPUT ── */
+.field-input-wrap {
+  background:var(--bg-2);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:10px 14px;
+  margin-bottom:10px;
+  transition:background 0.3s, border-color 0.3s;
+}
+.field-input-wrap:focus-within {
+  border-color:var(--green);
+  background:var(--surface);
+}
+.fi-label {
+  font-family:'Oswald',sans-serif;
+  font-size:8px;
+  font-weight:600;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:4px;
+  transition:color 0.45s;
+}
+.fi-input {
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;
+  font-weight:400;
+  border:none;
+  background:transparent;
+  outline:none;
+  width:100%;
+  color:var(--text);
+  padding:2px 0;
+  min-height:26px;
+  transition:color 0.45s;
+}
+
+/* ── VIBE MOOD ── */
+.mood-cell {
+  text-align:center;
+  cursor:pointer;
+  padding:9px 4px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  transition:all 0.2s;
+  background:var(--surface-2);
+}
+.mood-cell:hover { border-color:var(--green-l); background:var(--green-bg); }
+.mood-cell.active { border-color:var(--green); background:var(--green-bg); box-shadow:0 0 0 2px rgba(45,122,58,0.15); }
+
+/* ── GRIDS ── */
+.g2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+.g3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; }
+.g-tokens { display:grid; grid-template-columns:repeat(auto-fill,minmax(62px,1fr)); gap:8px; }
+
+/* ── RELIC TOKEN ── */
+.music-token {
+  border:1.5px dashed var(--border);
+  border-radius:var(--radius-sm);
+  aspect-ratio:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  cursor:pointer;
+  transition:all 0.2s;
+  background:var(--surface-2);
+}
+.music-token:hover { border-color:var(--amber-l); }
+.music-token.collected {
+  border-style:solid;
+  border-color:var(--amber);
+  background:var(--amber-bg);
+  animation:glow 2.5s infinite;
+}
+.mt-icon { font-size:18px; }
+.mt-label {
+  font-family:'Oswald',sans-serif;
+  font-size:7px;
+  font-weight:500;
+  letter-spacing:0.5px;
+  text-align:center;
+  line-height:1.2;
+  color:var(--muted);
+  text-transform:uppercase;
+  transition:color 0.45s;
+}
+.music-token.collected .mt-label { color:var(--amber-d); }
+html[data-theme="dark"] .music-token.collected .mt-label { color:var(--amber-l); }
+
+/* ── DIVIDER ── */
+.beat-divider {
+  display:flex;align-items:center;gap:14px;
+  margin:22px 0;
+  color:var(--amber);
+  font-size:18px;
+}
+.beat-divider::before,.beat-divider::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* ── TREASURE BOX ── */
+.decode-box {
+  border:2px dashed var(--amber);
+  border-radius:var(--radius);
+  padding:28px 22px;
+  text-align:center;
+  background:var(--amber-bg);
+  position:relative;
+  overflow:hidden;
+  transition:background 0.45s, border-color 0.45s;
+}
+.decode-box::before {
+  content:'TOP SECRET';
+  position:absolute;
+  inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Abril Fatface',serif;
+  font-size:60px;
+  color:var(--border);
+  pointer-events:none;
+  white-space:nowrap;
+  opacity:0.6;
+}
+.decode-locked { display:flex;flex-direction:column;align-items:center;gap:10px; }
+.decode-revealed { display:none;flex-direction:column;align-items:center;gap:10px;animation:missionReveal 0.8s ease-out both; }
+.decode-box.unlocked .decode-locked { display:none; }
+.decode-box.unlocked .decode-revealed { display:flex; }
+
+/* ── AWARD CHIP ── */
+.award-chip {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:18px 12px;
+  text-align:center;
+  transition:all 0.3s;
+  box-shadow:var(--shadow-card);
+}
+.award-chip.earned {
+  border-color:var(--amber);
+  background:var(--amber-bg);
+  box-shadow:0 4px 20px rgba(201,122,0,0.15);
+}
+.ac-icon { font-size:30px;display:block;margin-bottom:8px; }
+.ac-name {
+  font-family:'Abril Fatface',serif;
+  font-size:13px;
+  color:var(--text);
+  margin-bottom:3px;
+  transition:color 0.45s;
+}
+.ac-sub {
+  font-family:'Oswald',sans-serif;
+  font-size:9px;
+  font-weight:500;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--muted);
+  transition:color 0.45s;
+}
+.award-chip.earned .ac-sub { color:var(--amber-d); }
+html[data-theme="dark"] .award-chip.earned .ac-sub { color:var(--amber-l); }
+
+/* ── EXPLORER CERT ── */
+.star-cert {
+  background:var(--surface);
+  border:2px solid var(--amber);
+  border-radius:var(--radius);
+  padding:36px 40px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  margin-bottom:24px;
+  box-shadow:var(--shadow-card);
+  transition:background 0.45s, border-color 0.45s;
+}
+.star-cert::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,var(--amber-bg),transparent 40%,var(--green-bg));
+  pointer-events:none;
+}
+.star-cert::after {
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:4px;
+  background:linear-gradient(90deg,var(--green),var(--amber),var(--navy),var(--rust));
+  border-radius:var(--radius) var(--radius) 0 0;
+}
+
+/* ── CODE ROW ── */
+.code-row { display:grid; grid-template-columns:1fr 24px 1fr; gap:12px; align-items:center; margin-bottom:14px; }
+@media(max-width:580px){.code-row{grid-template-columns:1fr;}}
+.code-box { border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px 16px; background:var(--surface-2); transition:background 0.45s, border-color 0.45s; }
+.code-tag {
+  font-family:'Oswald',sans-serif;
+  font-size:8px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:6px;
+}
+.code-text {
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:300;line-height:1.6;color:var(--text-2);
+  transition:color 0.45s;
+}
+.code-arrow { text-align:center;font-size:14px;color:var(--muted); }
+
+/* ── PHASE COLOR VARS ── */
+.preshow   { --card-accent:var(--green);  --card-accent-bg:var(--green-bg);  }
+.rehearsal { --card-accent:var(--navy);   --card-accent-bg:var(--navy-bg);   }
+.winddown  { --card-accent:var(--rust);   --card-accent-bg:var(--rust-bg);   }
+
+/* ── COVER ── */
+#page-cover {
+  max-width:100%;
+  padding:0;
+  min-height:calc(100vh - 90px);
+  display:none;
+  align-items:stretch;
+}
+#page-cover.active { display:flex; }
+
+.cover-wrap {
+  flex:1;
+  min-height:calc(100vh - 90px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--bg-2);
+  position:relative;
+  overflow:hidden;
+  transition:background 0.45s;
+}
+/* Expedition spotlights */
+.cover-wrap::before {
+  content:'';
+  position:absolute;
+  top:-120px;left:50%;
+  transform:translateX(-50%);
+  width:700px;height:600px;
+  background:conic-gradient(from -25deg at 50% 0%,
+    rgba(45,122,58,0.1) 0deg, transparent 22deg,
+    rgba(201,122,0,0.09) 44deg, transparent 66deg,
+    rgba(28,58,110,0.07) 88deg, transparent 110deg,
+    rgba(184,74,28,0.07) 132deg, transparent 154deg,
+    rgba(45,122,58,0.08) 176deg, transparent 198deg
+  );
+  pointer-events:none;
+  animation:stageBeam 7s ease-in-out infinite;
+  z-index:1;
+}
+/* Dot grid overlay */
+.cover-wrap::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size:20px 20px;
+  opacity:0.4;
+  pointer-events:none;
+  z-index:1;
+}
+/* Compass decoration */
+.cover-vinyl {
+  position:absolute;
+  right:-100px;
+  top:50%;
+  width:520px;height:520px;
+  border-radius:50%;
+  animation:mapSpin 38s linear infinite;
+  pointer-events:none;
+  opacity:0.06;
+  z-index:0;
+}
+html[data-theme="light"] .cover-vinyl {
+  background:
+    radial-gradient(circle at center, #1B3A28 0%,#1B3A28 10%,transparent 10.5%),
+    repeating-radial-gradient(circle at center, #2D4A30 0px,#2D4A30 1px,transparent 1px,transparent 5px);
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,0.06);
+}
+html[data-theme="dark"] .cover-vinyl {
+  opacity:0.13;
+  background:
+    radial-gradient(circle at center, var(--bg) 0%,var(--bg) 10%,transparent 10.5%),
+    repeating-radial-gradient(circle at center, rgba(255,255,255,0.05) 0px,rgba(255,255,255,0.05) 1px,transparent 1px,transparent 5px);
+}
+
+.cover-content {
+  position:relative;
+  z-index:2;
+  text-align:center;
+  padding:50px 30px;
+  max-width:820px;
+  width:100%;
+}
+
+.cover-badge-strip {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:6px 18px;
+  background:var(--green-bg);
+  border:1px solid rgba(45,122,58,0.2);
+  border-radius:99px;
+  margin-bottom:24px;
+  animation:coverLoad 0.7s ease-out 0.1s both;
+}
+.cover-badge-dot { width:6px;height:6px;border-radius:50%;background:var(--green);animation:sparkle 2s infinite; }
+.cover-badge-text {
+  font-family:'Oswald',sans-serif;
+  font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--green);
+}
+
+.cover-star-icon {
+  font-size:76px;
+  display:block;
+  margin:0 auto 14px;
+  animation:compassFloat 4s ease-in-out infinite;
+  filter:drop-shadow(0 6px 20px rgba(201,122,0,0.32));
+}
+
+.cover-sub-brand {
+  font-family:'Oswald',sans-serif;
+  font-size:11px;font-weight:500;letter-spacing:6px;text-transform:uppercase;color:var(--muted);
+  margin-bottom:8px;
+  animation:coverLoad 0.7s ease-out 0.3s both;
+  transition:color 0.45s;
+}
+.cover-title {
+  font-family:'Abril Fatface',serif;
+  font-size:clamp(50px,10vw,96px);
+  line-height:0.92;
+  color:var(--green);
+  margin-bottom:6px;
+  animation:coverLoad 0.7s ease-out 0.4s both;
+}
+html[data-theme="dark"] .cover-title { text-shadow:0 0 50px rgba(58,158,74,0.3); }
+
+.cover-title-sub {
+  font-family:'Abril Fatface',serif;
+  font-size:clamp(18px,3.5vw,30px);
+  letter-spacing:4px;
+  color:var(--amber);
+  text-transform:uppercase;
+  margin-bottom:18px;
+  animation:coverLoad 0.7s ease-out 0.5s both;
+}
+html[data-theme="dark"] .cover-title-sub { text-shadow:0 0 30px rgba(217,138,0,0.3); }
+
+.cover-stripe {
+  display:flex;align-items:center;gap:14px;
+  margin:14px 0 20px;
+  animation:coverLoad 0.7s ease-out 0.55s both;
+}
+.cover-stripe-line { flex:1; height:1px; background:var(--border); }
+.cover-stripe-text {
+  font-family:'Oswald',sans-serif;
+  font-size:9px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--muted);white-space:nowrap;
+  transition:color 0.45s;
+}
+
+.cover-tagline {
+  font-family:'DM Sans',sans-serif;
+  font-size:clamp(13px,1.8vw,15px);
+  font-weight:300;
+  color:var(--text-2);
+  line-height:1.85;
+  max-width:500px;
+  margin:0 auto 28px;
+  animation:coverLoad 0.7s ease-out 0.6s both;
+  transition:color 0.45s;
+}
+
+.cover-phases {
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  margin-bottom:28px;
+  animation:coverLoad 0.7s ease-out 0.7s both;
+}
+.cover-phase {
+  width:155px;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px 12px;
+  text-align:center;
+  cursor:pointer;
+  transition:all 0.3s;
+  background:var(--surface);
+  box-shadow:var(--shadow-card);
+  position:relative;
+  overflow:hidden;
+}
+.cover-phase::before { content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius) var(--radius) 0 0; }
+.cover-phase.p1::before { background:var(--green); }
+.cover-phase.p2::before { background:var(--navy); }
+.cover-phase.p3::before { background:var(--rust); }
+.cover-phase:hover { transform:translateY(-5px); box-shadow:0 14px 40px var(--shadow); }
+.cp-icon { font-size:28px;display:block;margin-bottom:8px; }
+.cp-phase {
+  font-family:'Oswald',sans-serif;
+  font-size:8px;font-weight:600;letter-spacing:3px;text-transform:uppercase;margin-bottom:4px;
+}
+.cover-phase.p1 .cp-phase { color:var(--green); }
+.cover-phase.p2 .cp-phase { color:var(--navy); }
+.cover-phase.p3 .cp-phase { color:var(--rust); }
+.cp-title { font-family:'Abril Fatface',serif;font-size:14px;color:var(--text);line-height:1.3;transition:color 0.45s; }
+.cp-sub { font-family:'DM Sans',sans-serif;font-size:9px;font-weight:300;color:var(--muted);margin-top:4px;transition:color 0.45s; }
+
+.cover-tags {
+  display:flex;flex-wrap:wrap;gap:7px;justify-content:center;
+  margin-bottom:28px;
+  animation:coverLoad 0.7s ease-out 0.8s both;
+}
+.cover-tag {
+  font-family:'Oswald',sans-serif;
+  font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;
+  padding:5px 13px;
+  border:1px solid var(--border);
+  border-radius:99px;
+  color:var(--muted);
+  background:var(--surface);
+  transition:all 0.2s;
+  cursor:default;
+}
+.cover-tag:hover { color:var(--green); border-color:rgba(45,122,58,0.25); background:var(--green-bg); }
+
+.cover-cta { animation:coverLoad 0.7s ease-out 0.9s both; }
+.cover-cta-btn {
+  display:inline-flex;align-items:center;gap:12px;
+  padding:16px 44px;
+  background:var(--green);
+  border:none;
+  color:#fff;
+  font-family:'Oswald',sans-serif;
+  font-size:18px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.3s;
+  border-radius:99px;
+  box-shadow:0 4px 24px rgba(45,122,58,0.32);
+  position:relative;
+  overflow:hidden;
+}
+.cover-cta-btn::before {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);
+  transform:translateX(-100%);
+  transition:transform 0.5s;
+}
+.cover-cta-btn:hover::before { transform:translateX(100%); }
+.cover-cta-btn:hover { transform:scale(1.04); box-shadow:0 8px 36px rgba(45,122,58,0.45); }
+
+.cover-footer {
+  position:absolute;bottom:14px;left:0;right:0;
+  text-align:center;
+  font-family:'Oswald',sans-serif;
+  font-size:8px;font-weight:500;letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);
+  opacity:0.5;
+  z-index:2;
+  animation:coverLoad 1.4s ease-out 1.2s both;
+}
+
+@media print {
+  body { background:var(--bg) !important; }
+  .command-bar { display:none !important; }
+  .page { display:block !important; padding:0; }
+  .page:not(.active) { display:none !important; }
+  #page-cover.active { display:flex !important; min-height:100vh; }
+  .studio-card { page-break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ COMMAND BAR ══════════ -->
+<div class="command-bar">
+  <div class="cb-inner">
+    <div class="cb-top">
+      <div class="cb-alert">🧭 Explorer's Guild HQ · Quests Loading</div>
+      <div class="cb-title">Explorer's <span>Guild</span>™</div>
+      <div class="cb-right">
+        <div class="cb-date" id="hqDate"></div>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark">
+          <span class="toggle-icon sun">☀</span>
+          <span class="toggle-icon moon">🌙</span>
+        </button>
+      </div>
+    </div>
+    <div class="cb-nav">
+      <button class="nav-btn active" onclick="showPage('cover',this)">🗺 Cover</button>
+      <span class="nav-sep">|</span>
+      <button class="nav-btn" onclick="showPage('preshow',this)">🌄 Dawn March</button>
+      <span class="nav-sep">|</span>
+      <button class="nav-btn" onclick="showPage('rehearsal',this)">⚔️ Training Grounds</button>
+      <span class="nav-sep">|</span>
+      <button class="nav-btn" onclick="showPage('winddown',this)">🏕 Base Camp</button>
+      <span class="nav-sep">|</span>
+      <button class="nav-btn" onclick="showPage('core',this)">⭐ Expedition Meter</button>
+      <span class="nav-sep">|</span>
+      <button class="nav-btn" onclick="showPage('wall',this)">🏆 Hall of Heroes</button>
+      <span class="nav-sep">|</span>
+      <button class="nav-btn" onclick="showPage('guide',this)">📜 Guild Master's Guide</button>
+      <button class="print-btn" onclick="window.print()">⎙ PRINT</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ COVER ══════════ -->
+<div class="page active" id="page-cover">
+  <div class="cover-wrap">
+    <div class="cover-vinyl"></div>
+
+    <div class="cover-content">
+      <div style="animation:coverLoad 0.7s ease-out 0.1s both;">
+        <div class="cover-badge-strip">
+          <div class="cover-badge-dot"></div>
+          <div class="cover-badge-text">Explorer's Guild HQ · Young Adventurer Day Planner · Active</div>
+          <div class="cover-badge-dot"></div>
+        </div>
+      </div>
+
+      <span class="cover-star-icon">🧭</span>
+      <div class="cover-sub-brand">Young Adventurer Division · Official Day Planner</div>
+      <div class="cover-title">EXPLORER'S<br>GUILD</div>
+      <div class="cover-title-sub">Day Planner™</div>
+
+      <div class="cover-stripe">
+        <div class="cover-stripe-line"></div>
+        <div class="cover-stripe-text">Complete Quests · Fill the Expedition Meter · Unlock Your Treasure Chest</div>
+        <div class="cover-stripe-line"></div>
+      </div>
+
+      <div class="cover-tagline">
+        Every great explorer earns their legend one quest at a time.<br>
+        Complete your daily missions, fill the Expedition Meter to 100%, and unlock your secret Treasure Chest.
+      </div>
+
+      <div class="cover-phases">
+        <div class="cover-phase p1" onclick="showPage('preshow',document.querySelectorAll('.nav-btn')[1])">
+          <span class="cp-icon">🌄</span>
+          <div class="cp-phase">Phase I</div>
+          <div class="cp-title">Dawn<br>March</div>
+          <div class="cp-sub">Morning Quests</div>
+        </div>
+        <div class="cover-phase p2" onclick="showPage('rehearsal',document.querySelectorAll('.nav-btn')[2])">
+          <span class="cp-icon">⚔️</span>
+          <div class="cp-phase">Phase II</div>
+          <div class="cp-title">Training<br>Grounds</div>
+          <div class="cp-sub">Skills & Chores</div>
+        </div>
+        <div class="cover-phase p3" onclick="showPage('winddown',document.querySelectorAll('.nav-btn')[3])">
+          <span class="cp-icon">🏕</span>
+          <div class="cp-phase">Phase III</div>
+          <div class="cp-title">Base Camp<br>Nightfall</div>
+          <div class="cp-sub">Evening Set</div>
+        </div>
+      </div>
+
+      <div class="cover-tags">
+        <span class="cover-tag">⭐ Expedition Meter System</span>
+        <span class="cover-tag">🎬 Treasure Chest Unlock</span>
+        <span class="cover-tag">🏅 Explorer's Honours</span>
+        <span class="cover-tag">🪙 Relic Token Board</span>
+        <span class="cover-tag">🖨 Print Ready</span>
+        <span class="cover-tag">✍ Editable Fields</span>
+        <span class="cover-tag">📅 Weekly Streak</span>
+        <span class="cover-tag">☀ Light & Dark Mode</span>
+      </div>
+
+      <div class="cover-cta">
+        <button class="cover-cta-btn" onclick="showPage('preshow',document.querySelectorAll('.nav-btn')[1])">
+          🌄 START PHASE I
+        </button>
+      </div>
+    </div>
+
+    <div class="cover-footer">Explorer's Guild™ · Young Adventurer Division · All Quests Classified · Authorised Explorers Only</div>
+  </div>
+</div>
+
+
+<!-- ══════════ PHASE I: DAWN MARCH (MORNING) ══════════ -->
+<div class="page preshow" id="page-preshow">
+
+  <div class="sec-label">Phase I — Dawn March · Morning Quests</div>
+
+  <!-- Explorer ID card -->
+  <div class="studio-card" style="--card-accent:var(--green);--card-accent-bg:var(--green-bg);">
+    <div class="sc-header" data-bg="ID FILE">
+      <div class="sc-icon">🧭</div>
+      <div>
+        <div class="sc-eyebrow">Explorer Registry · Classified Dossier</div>
+        <div class="sc-title">Adventurer Identity File</div>
+        <div class="sc-sub">Complete before commencing dawn march quests</div>
+      </div>
+      <div style="margin-left:auto;">
+        <div style="font-family:'Oswald',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--green);border:2px solid var(--green);padding:6px 14px;border-radius:99px;transform:rotate(-4deg);display:inline-block;opacity:0.85;">RISING SCOUT</div>
+      </div>
+    </div>
+    <div class="sc-body">
+      <div class="g2" style="gap:14px;">
+        <div class="field-input-wrap"><div class="fi-label">Explorer Name</div><div class="fi-input" contenteditable="true"></div></div>
+        <div class="field-input-wrap"><div class="fi-label">Signature Quest Style</div><div class="fi-input" contenteditable="true"></div></div>
+        <div class="field-input-wrap"><div class="fi-label">Date of Expedition</div><div class="fi-input" contenteditable="true" id="opDate"></div></div>
+        <div class="field-input-wrap"><div class="fi-label">Today's Treasure Chest Title</div><div class="fi-input" contenteditable="true"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <!-- Morning quests -->
+    <div>
+      <div class="studio-card preshow">
+        <div class="sc-header" data-bg="DAWN">
+          <div class="sc-icon">🌄</div>
+          <div>
+            <div class="sc-eyebrow">Phase I · Dawn March</div>
+            <div class="sc-title">Morning Quest Protocol</div>
+            <div class="sc-sub">Complete each quest to fill the Expedition Meter</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="intel-box">
+            <div class="intel-label">📡 Guild Dispatch Broadcast</div>
+            <div class="intel-text">"Every great explorer sets out prepared. Complete your dawn checklist before venturing into the day. A ready adventurer is a formidable adventurer."</div>
+          </div>
+
+          <div class="session-step preshow-step" onclick="noteCharge(this,'preshow',1)" data-note="Eyes open. Trail ahead. The adventurer has risen.">
+            <div class="ss-code">D-01</div><div class="ss-icon">🚿</div>
+            <div class="ss-body"><div class="ss-name">Systems Wake-Up</div><div class="ss-brief">Rise, wash, prepare — explorer systems online</div></div>
+            <div class="ss-note">+1 🪙</div><div class="ss-check"></div>
+          </div>
+
+          <div class="session-step preshow-step" onclick="noteCharge(this,'preshow',2)" data-note="Provisions loaded. The adventurer is fuelled for the trail ahead.">
+            <div class="ss-code">D-02</div><div class="ss-icon">🍳</div>
+            <div class="ss-body"><div class="ss-name">Provisions Fuel-Up</div><div class="ss-brief">Eat breakfast — explorers venture on full energy only</div></div>
+            <div class="ss-note">+1 🪙</div><div class="ss-check"></div>
+          </div>
+
+          <div class="session-step preshow-step" onclick="noteCharge(this,'preshow',3)" data-note="Expedition gear deployed. The explorer who dresses for the terrain commands the path.">
+            <div class="ss-code">D-03</div><div class="ss-icon">🥾</div>
+            <div class="ss-body"><div class="ss-name">Gear Up</div><div class="ss-brief">Get dressed — every explorer chooses their field kit</div></div>
+            <div class="ss-note">+1 🪙</div><div class="ss-check"></div>
+          </div>
+
+          <div class="session-step preshow-step" onclick="noteCharge(this,'preshow',4)" data-note="Appearance field-ready. Explorer confidence activated.">
+            <div class="ss-code">D-04</div><div class="ss-icon">🪥</div>
+            <div class="ss-body"><div class="ss-name">Field Grooming</div><div class="ss-brief">Brush teeth, hair — a sharp explorer has a sharp mind</div></div>
+            <div class="ss-note">+1 🪙</div><div class="ss-check"></div>
+          </div>
+
+          <div class="session-step preshow-step" onclick="noteCharge(this,'preshow',5)" data-note="Pack sealed and ready. Explorer is deployment-ready for the day's expedition.">
+            <div class="ss-code">D-05</div><div class="ss-icon">🎒</div>
+            <div class="ss-body"><div class="ss-name">Expedition Pack Check</div><div class="ss-brief">Pack bag — never trek without your full kit</div></div>
+            <div class="ss-note">+1 🪙</div><div class="ss-check"></div>
+          </div>
+
+          <div class="session-step preshow-step" onclick="noteCharge(this,'preshow',6)" data-note="Custom quest complete. Explorer shows real initiative — new trail charted.">
+            <div class="ss-code">D-06</div><div class="ss-icon">⭐</div>
+            <div class="ss-body">
+              <div class="ss-name" contenteditable="true" style="outline:none;border-bottom:1px dashed var(--border);">My Custom Quest</div>
+              <div class="ss-brief" contenteditable="true" style="outline:none;">Write your own morning quest here...</div>
+            </div>
+            <div class="ss-note">+1 🪙</div><div class="ss-check"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right col -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+
+      <!-- Progress monitor -->
+      <div class="studio-card preshow">
+        <div class="sc-header" data-bg="STATUS" style="padding:14px 20px 10px;">
+          <div>
+            <div class="sc-eyebrow">Quest Monitor</div>
+            <div class="sc-title" style="font-size:20px;">Morning Status</div>
+          </div>
+          <div style="margin-left:auto;text-align:right;">
+            <div style="font-family:'Abril Fatface',serif;font-size:36px;color:var(--green);line-height:1;" id="preshowCount">0/6</div>
+            <div style="font-family:'Oswald',sans-serif;font-size:8px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--muted);">Relics Collected</div>
+          </div>
+        </div>
+        <div class="sc-body" style="padding:14px 20px;">
+          <div class="stage-meter" style="margin-bottom:14px;">
+            <div class="sm-label"><span>Dawn March Power</span><span id="preshowPct">0%</span></div>
+            <div class="sm-track"><div class="sm-fill" id="preshowBar" style="width:0%"></div></div>
+            <div class="sm-note-text">6 relics unlock the Dawn Scout Award</div>
+          </div>
+          <div style="background:var(--green-bg);border:1px solid rgba(45,122,58,0.15);border-radius:var(--radius-sm);padding:10px 12px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:300;color:var(--muted);line-height:1.65;transition:background 0.45s,border-color 0.45s;" id="preshowReveal">
+            🪙 Complete dawn march quests to collect your first relics...
+          </div>
+        </div>
+      </div>
+
+      <!-- Morning Brief -->
+      <div class="studio-card preshow">
+        <div class="sc-header" data-bg="BRIEF" style="padding:14px 20px 10px;">
+          <div class="sc-icon" style="width:40px;height:40px;font-size:20px;">📋</div>
+          <div>
+            <div class="sc-eyebrow">Guild Intel</div>
+            <div class="sc-title" style="font-size:18px;">Morning Brief</div>
+          </div>
+        </div>
+        <div class="sc-body" style="padding:14px 20px;">
+          <div class="field-input-wrap" style="margin-bottom:8px;"><div class="fi-label">Top Priority Quest Today</div><div class="fi-input" contenteditable="true"></div></div>
+          <div class="field-input-wrap" style="margin-bottom:8px;"><div class="fi-label">Explorer Energy Level (1–10)</div><div class="fi-input" contenteditable="true"></div></div>
+          <div class="field-input-wrap"><div class="fi-label">One Skill to Train Today</div><div class="fi-input" contenteditable="true"></div></div>
+        </div>
+      </div>
+
+      <!-- Vibe check -->
+      <div class="studio-card preshow">
+        <div class="sc-header" data-bg="" style="padding:12px 20px 8px;">
+          <div>
+            <div class="sc-eyebrow">Adventurer Status</div>
+            <div class="sc-title" style="font-size:18px;">Morale Check</div>
+          </div>
+        </div>
+        <div class="sc-body" style="padding:12px 20px;">
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;">
+            <div class="mood-cell" onclick="setMood(this)"><div style="font-size:20px;">😴</div><div style="font-family:'Oswald',sans-serif;font-size:7px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:4px;">Resting</div></div>
+            <div class="mood-cell" onclick="setMood(this)"><div style="font-size:20px;">😐</div><div style="font-family:'Oswald',sans-serif;font-size:7px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:4px;">Steady</div></div>
+            <div class="mood-cell" onclick="setMood(this)"><div style="font-size:20px;">😊</div><div style="font-family:'Oswald',sans-serif;font-size:7px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:4px;">Roaming</div></div>
+            <div class="mood-cell" onclick="setMood(this)"><div style="font-size:20px;">🗺</div><div style="font-family:'Oswald',sans-serif;font-size:7px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:4px;">Blazing</div></div>
+            <div class="mood-cell" onclick="setMood(this)"><div style="font-size:20px;">🌟</div><div style="font-family:'Oswald',sans-serif;font-size:7px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:4px;">Legendary</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ PHASE II: TRAINING GROUNDS ══════════ -->
+<div class="page rehearsal" id="page-rehearsal">
+
+  <div class="sec-label">Phase II — Training Grounds</div>
+
+  <div class="intel-box">
+    <div class="intel-label">📡 Guild Transmission · Training Division</div>
+    <div class="intel-text">"Legends aren't born — they are forged in the training grounds. Every knowledge quest sharpens the mind. Every camp duty keeps the guild running. Both are non-negotiable for any explorer who wants to lead an expedition."</div>
+  </div>
+
+  <div class="g2">
+
+    <!-- Study sessions -->
+    <div>
+      <div class="studio-card rehearsal">
+        <div class="sc-header" data-bg="STUDY">
+          <div class="sc-icon" style="border-color:var(--navy);background:var(--navy-bg);">📚</div>
+          <div>
+            <div class="sc-eyebrow" style="color:var(--navy);">Mind Training · Schoolwork</div>
+            <div class="sc-title">Knowledge Quests</div>
+            <div class="sc-sub">A scout's mind is their greatest tool</div>
+          </div>
+        </div>
+        <div class="sc-body">
+
+          <div class="session-step rehearsal-step" onclick="noteCharge(this,'rehearsal',1)" data-note="Number logic sharpened. The explorer's analytical power grows." style="--card-accent:var(--navy);border-left-color:var(--navy);">
+            <div class="ss-code" style="color:var(--navy);">T-01</div><div class="ss-icon">🔢</div>
+            <div class="ss-body"><div class="ss-name">Number Quest</div><div class="ss-brief">Complete maths — numbers map the world's distances</div></div>
+            <div class="ss-note">+2 🪙</div><div class="ss-check" style="border-color:var(--navy);"></div>
+          </div>
+
+          <div class="session-step rehearsal-step" onclick="noteCharge(this,'rehearsal',2)" data-note="Language and lore power upgraded. The explorer's words grow stronger." style="--card-accent:var(--navy);border-left-color:var(--navy);">
+            <div class="ss-code" style="color:var(--navy);">T-02</div><div class="ss-icon">✍️</div>
+            <div class="ss-body"><div class="ss-name">Lore Writing Drill</div><div class="ss-brief">Reading or writing — explorers chart stories and maps</div></div>
+            <div class="ss-note">+2 🪙</div><div class="ss-check" style="border-color:var(--navy);"></div>
+          </div>
+
+          <div class="session-step rehearsal-step" onclick="noteCharge(this,'rehearsal',3)" data-note="Scientific curiosity expanded. The explorer understands the terrain better." style="--card-accent:var(--navy);border-left-color:var(--navy);">
+            <div class="ss-code" style="color:var(--navy);">T-03</div><div class="ss-icon">🔬</div>
+            <div class="ss-body"><div class="ss-name">Discovery Lab Quest</div><div class="ss-brief">Science or other subject — explore, test, discover</div></div>
+            <div class="ss-note">+2 🪙</div><div class="ss-check" style="border-color:var(--navy);"></div>
+          </div>
+
+          <div class="session-step rehearsal-step" onclick="noteCharge(this,'rehearsal',4)" data-note="Custom quest complete. Explorer initiative and focus noted by the Guild Master." style="--card-accent:var(--navy);border-left-color:var(--navy);">
+            <div class="ss-code" style="color:var(--navy);">T-04</div><div class="ss-icon">🎯</div>
+            <div class="ss-body">
+              <div class="ss-name" contenteditable="true" style="outline:none;border-bottom:1px dashed var(--border);">Custom Study Quest</div>
+              <div class="ss-brief" contenteditable="true" style="outline:none;">Add your homework subject here...</div>
+            </div>
+            <div class="ss-note">+2 🪙</div><div class="ss-check" style="border-color:var(--navy);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Session log -->
+      <div class="studio-card rehearsal">
+        <div class="sc-header" data-bg="LOG" style="padding:14px 20px 10px;">
+          <div class="sc-icon" style="width:38px;height:38px;font-size:18px;border-color:var(--navy);background:var(--navy-bg);">📝</div>
+          <div>
+            <div class="sc-eyebrow" style="color:var(--navy);">Quest Log</div>
+            <div class="sc-title" style="font-size:16px;">Field Notes</div>
+          </div>
+        </div>
+        <div class="sc-body" style="padding:14px 20px;">
+          <div class="field-input-wrap" style="margin-bottom:8px;"><div class="fi-label">Subject Trained</div><div class="fi-input" contenteditable="true"></div></div>
+          <div class="field-input-wrap" style="margin-bottom:8px;"><div class="fi-label">New Skill Unlocked</div><div class="fi-input" contenteditable="true"></div></div>
+          <div class="field-input-wrap"><div class="fi-label">Still Needs More Training</div><div class="fi-input" contenteditable="true"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Camp duties (chores) -->
+    <div>
+      <div class="studio-card preshow">
+        <div class="sc-header" data-bg="CAMP">
+          <div class="sc-icon">🏠</div>
+          <div>
+            <div class="sc-eyebrow">Camp Duties · HQ Operations</div>
+            <div class="sc-title">Base Camp Maintenance</div>
+            <div class="sc-sub">Every explorer keeps their camp mission-ready</div>
+          </div>
+        </div>
+        <div class="sc-body">
+
+          <div class="session-step rehearsal-step" onclick="noteCharge(this,'rehearsal',5)" data-note="Quarters tidy. A clear camp inspires a clear mind.">
+            <div class="ss-code">C-01</div><div class="ss-icon">🛏️</div>
+            <div class="ss-body"><div class="ss-name">Quarters Tidy</div><div class="ss-brief">Tidy bedroom — explorers keep their quarters field-ready</div></div>
+            <div class="ss-note">+1 🪙</div><div class="ss-check"></div>
+          </div>
+
+          <div class="session-step rehearsal-step" onclick="noteCharge(this,'rehearsal',6)" data-note="Crew mission complete. Great explorers support their team every day.">
+            <div class="ss-code">C-02</div><div class="ss-icon">🍽️</div>
+            <div class="ss-body"><div class="ss-name">Crew Support</div><div class="ss-brief">Help with dishes, laundry, or another task at home</div></div>
+            <div class="ss-note">+1 🪙</div><div class="ss-check"></div>
+          </div>
+
+          <div class="session-step rehearsal-step" onclick="noteCharge(this,'rehearsal',7)" data-note="Supply pack ready. Explorer is prepared for tomorrow's call time.">
+            <div class="ss-code">C-03</div><div class="ss-icon">🎒</div>
+            <div class="ss-body"><div class="ss-name">Supply Pack Prep</div><div class="ss-brief">Organise bag and supplies for tomorrow's expedition</div></div>
+            <div class="ss-note">+1 🪙</div><div class="ss-check"></div>
+          </div>
+
+          <div class="session-step rehearsal-step" onclick="noteCharge(this,'rehearsal',8)" data-note="Custom camp task complete. Excellent explorer discipline on display.">
+            <div class="ss-code">C-04</div><div class="ss-icon">🔧</div>
+            <div class="ss-body">
+              <div class="ss-name" contenteditable="true" style="outline:none;border-bottom:1px dashed var(--border);">Custom Camp Duty</div>
+              <div class="ss-brief" contenteditable="true" style="outline:none;">Write the camp maintenance task here...</div>
+            </div>
+            <div class="ss-note">+1 🪙</div><div class="ss-check"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Rehearsal progress -->
+      <div class="studio-card rehearsal">
+        <div class="sc-header" data-bg="PROGRESS" style="padding:14px 20px 10px;">
+          <div>
+            <div class="sc-eyebrow" style="color:var(--navy);">Training Status</div>
+            <div class="sc-title" style="font-size:18px;">Quest Progress</div>
+          </div>
+          <div style="margin-left:auto;text-align:right;">
+            <div style="font-family:'Abril Fatface',serif;font-size:36px;color:var(--navy);line-height:1;" id="rehearsalCount">0/8</div>
+            <div style="font-family:'Oswald',sans-serif;font-size:8px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--muted);">Relics Collected</div>
+          </div>
+        </div>
+        <div class="sc-body" style="padding:14px 20px;">
+          <div class="stage-meter" style="margin-bottom:12px;">
+            <div class="sm-label" style="color:var(--navy);"><span>Training Ground Power</span><span id="rehearsalPct">0%</span></div>
+            <div class="sm-track"><div class="sm-fill" id="rehearsalBar" style="width:0%;background:linear-gradient(90deg,var(--navy-d),var(--navy-l),#94B8F0);"></div></div>
+            <div class="sm-note-text">8 quests unlock the Scholar Scout Award</div>
+          </div>
+          <div style="background:var(--navy-bg);border:1px solid rgba(28,58,110,0.18);border-radius:var(--radius-sm);padding:10px 12px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:300;color:var(--muted);line-height:1.65;transition:background 0.45s,border-color 0.45s;" id="rehearsalReveal">
+            🪙 Complete training quests to power up the Expedition Meter...
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ PHASE III: BASE CAMP NIGHTFALL ══════════ -->
+<div class="page winddown" id="page-winddown">
+
+  <div class="sec-label">Phase III — Base Camp Nightfall</div>
+
+  <div class="g2">
+
+    <div>
+      <div class="studio-card winddown">
+        <div class="sc-header" data-bg="CAMP">
+          <div class="sc-icon" style="border-color:var(--rust);background:var(--rust-bg);">🏕</div>
+          <div>
+            <div class="sc-eyebrow" style="color:var(--rust);">Phase III · Nightfall</div>
+            <div class="sc-title">Base Camp Sequence</div>
+            <div class="sc-sub">Close the expedition right — fill the final power cells</div>
+          </div>
+        </div>
+        <div class="sc-body">
+
+          <div class="intel-box" style="border-left-color:var(--rust);background:var(--rust-bg);border-color:rgba(184,74,28,0.18);">
+            <div class="intel-label" style="color:var(--rust);">📡 Guild Night Broadcast</div>
+            <div class="intel-text">"The greatest explorers know when to make camp. Resting well isn't weakness — it's professional survival. Sleep deeply. Tomorrow's expedition depends on tonight's recovery."</div>
+          </div>
+
+          <div class="session-step winddown-step" onclick="noteCharge(this,'winddown',1)" data-note="Expedition log filed. A clear mind rests deeply." style="--card-accent:var(--rust);border-left-color:var(--rust);">
+            <div class="ss-code" style="color:var(--rust);">N-01</div><div class="ss-icon">📋</div>
+            <div class="ss-body"><div class="ss-name">Expedition Debrief</div><div class="ss-brief">Record today's wins in the field log below</div></div>
+            <div class="ss-note">+1 🪙</div><div class="ss-check" style="border-color:var(--rust);"></div>
+          </div>
+
+          <div class="session-step winddown-step" onclick="noteCharge(this,'winddown',2)" data-note="Tomorrow's kit ready. A prepared explorer never scrambles at dawn." style="--card-accent:var(--rust);border-left-color:var(--rust);">
+            <div class="ss-code" style="color:var(--rust);">N-02</div><div class="ss-icon">🎒</div>
+            <div class="ss-body"><div class="ss-name">Dawn Prep</div><div class="ss-brief">Pack ready, gear set — never scramble at sunrise</div></div>
+            <div class="ss-note">+1 🪙</div><div class="ss-check" style="border-color:var(--rust);"></div>
+          </div>
+
+          <div class="session-step winddown-step" onclick="noteCharge(this,'winddown',3)" data-note="Systems refreshed. The explorer's energy is fully restored." style="--card-accent:var(--rust);border-left-color:var(--rust);">
+            <div class="ss-code" style="color:var(--rust);">N-03</div><div class="ss-icon">🚿</div>
+            <div class="ss-body"><div class="ss-name">Wash & Restore</div><div class="ss-brief">Bath or shower — close the day clean and refreshed</div></div>
+            <div class="ss-note">+1 🪙</div><div class="ss-check" style="border-color:var(--rust);"></div>
+          </div>
+
+          <div class="session-step winddown-step" onclick="noteCharge(this,'winddown',4)" data-note="Smile maintained. Evening explorer care complete." style="--card-accent:var(--rust);border-left-color:var(--rust);">
+            <div class="ss-code" style="color:var(--rust);">N-04</div><div class="ss-icon">🪥</div>
+            <div class="ss-body"><div class="ss-name">Field Care Routine</div><div class="ss-brief">Brush teeth, wash face — a scout takes care of themselves</div></div>
+            <div class="ss-note">+1 🪙</div><div class="ss-check" style="border-color:var(--rust);"></div>
+          </div>
+
+          <div class="session-step winddown-step" onclick="noteCharge(this,'winddown',5)" data-note="All signals dark. The explorer's mind enters deep recovery mode." style="--card-accent:var(--rust);border-left-color:var(--rust);">
+            <div class="ss-code" style="color:var(--rust);">N-05</div><div class="ss-icon">📵</div>
+            <div class="ss-body"><div class="ss-name">Signal Blackout</div><div class="ss-brief">All screens off — 30 minutes quiet before sleep</div></div>
+            <div class="ss-note">+1 🪙</div><div class="ss-check" style="border-color:var(--rust);"></div>
+          </div>
+
+          <div class="session-step winddown-step" onclick="noteCharge(this,'winddown',6)" data-note="Scout is recharging. Expedition Meter reaches 100%. Treasure Chest awaits." style="--card-accent:var(--rust);border-left-color:var(--rust);">
+            <div class="ss-code" style="color:var(--rust);">N-06</div><div class="ss-icon">🛏️</div>
+            <div class="ss-body"><div class="ss-name">Rest Bay Recharge</div><div class="ss-brief">In bed at the agreed time — energy cells charging</div></div>
+            <div class="ss-note">+2 🪙</div><div class="ss-check" style="border-color:var(--rust);"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Right col -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+
+      <!-- Night progress -->
+      <div class="studio-card winddown">
+        <div class="sc-header" data-bg="" style="padding:14px 20px 10px;">
+          <div>
+            <div class="sc-eyebrow" style="color:var(--rust);">Evening Division</div>
+            <div class="sc-title" style="font-size:18px;">Nightfall Status</div>
+          </div>
+          <div style="margin-left:auto;text-align:right;">
+            <div style="font-family:'Abril Fatface',serif;font-size:36px;color:var(--rust);line-height:1;" id="winddownCount">0/6</div>
+            <div style="font-family:'Oswald',sans-serif;font-size:8px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--muted);">Relics Collected</div>
+          </div>
+        </div>
+        <div class="sc-body" style="padding:14px 20px;">
+          <div class="stage-meter" style="margin-bottom:12px;">
+            <div class="sm-label" style="color:var(--rust);"><span>Nightfall Power</span><span id="winddownPct">0%</span></div>
+            <div class="sm-track"><div class="sm-fill" id="winddownBar" style="width:0%;background:linear-gradient(90deg,var(--rust-d),var(--rust),var(--rust-l));"></div></div>
+            <div class="sm-note-text">6 quests unlock the Night Scout Award</div>
+          </div>
+          <div style="background:var(--rust-bg);border:1px solid rgba(184,74,28,0.18);border-radius:var(--radius-sm);padding:10px 12px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:300;color:var(--muted);line-height:1.65;transition:background 0.45s,border-color 0.45s;" id="winddownReveal">
+            🪙 Complete the nightfall sequence to load the final relics...
+          </div>
+        </div>
+      </div>
+
+      <!-- Expedition log -->
+      <div class="studio-card winddown">
+        <div class="sc-header" data-bg="LOG" style="padding:14px 20px 10px;">
+          <div class="sc-icon" style="width:38px;height:38px;font-size:18px;border-color:var(--rust);background:var(--rust-bg);">📒</div>
+          <div>
+            <div class="sc-eyebrow" style="color:var(--rust);">Explorer Journal</div>
+            <div class="sc-title" style="font-size:16px;">Expedition Debrief Log</div>
+          </div>
+        </div>
+        <div class="sc-body" style="padding:14px 20px;">
+          <div class="field-input-wrap" style="margin-bottom:8px;"><div class="fi-label">Greatest Quest Win Today</div><div class="fi-input" contenteditable="true"></div></div>
+          <div class="field-input-wrap" style="margin-bottom:8px;"><div class="fi-label">New Skill I Unlocked</div><div class="fi-input" contenteditable="true"></div></div>
+          <div class="field-input-wrap" style="margin-bottom:8px;"><div class="fi-label">Tomorrow's Expedition Plan</div><div class="fi-input" contenteditable="true"></div></div>
+          <div class="field-input-wrap"><div class="fi-label">Day Rating (1–10)</div><div class="fi-input" contenteditable="true"></div></div>
+        </div>
+      </div>
+
+      <!-- Rest protocols -->
+      <div class="studio-card winddown">
+        <div class="sc-header" data-bg="" style="padding:12px 20px 8px;">
+          <div>
+            <div class="sc-eyebrow" style="color:var(--rust);">Rest Protocols</div>
+            <div class="sc-title" style="font-size:16px;">Recovery Techniques</div>
+          </div>
+        </div>
+        <div class="sc-body" style="padding:12px 20px;">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(184,74,28,0.15);border-radius:var(--radius-sm);background:var(--rust-bg);transition:background 0.45s,border-color 0.45s;">
+              <span style="font-size:18px;">🌬️</span>
+              <div>
+                <div style="font-family:'Oswald',sans-serif;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--rust);transition:color 0.45s;">Wilderness Breath</div>
+                <div style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:300;color:var(--muted);transition:color 0.45s;">Breathe in 4 counts. Hold 4. Out 4. Repeat 4 times — body relaxes, trail thoughts fade away.</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(184,74,28,0.15);border-radius:var(--radius-sm);background:var(--rust-bg);transition:background 0.45s,border-color 0.45s;">
+              <span style="font-size:18px;">🌿</span>
+              <div>
+                <div style="font-family:'Oswald',sans-serif;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--rust);transition:color 0.45s;">Calm Camp Sounds</div>
+                <div style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:300;color:var(--muted);transition:color 0.45s;">15 minutes of calm nature sounds — the brain maps today's journey and stores new discoveries.</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(184,74,28,0.15);border-radius:var(--radius-sm);background:var(--rust-bg);transition:background 0.45s,border-color 0.45s;">
+              <span style="font-size:18px;">📖</span>
+              <div>
+                <div style="font-family:'Oswald',sans-serif;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--rust);transition:color 0.45s;">Adventure Tales</div>
+                <div style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:300;color:var(--muted);transition:color 0.45s;">10–15 minutes reading — the best explorers are the best storytellers. Charge your imagination.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ EXPEDITION METER (POWER CORE) ══════════ -->
+<div class="page" id="page-core">
+
+  <div class="sec-label">⭐ Expedition Meter — Central Guild Command</div>
+
+  <div class="g2">
+
+    <!-- Treasure Chest -->
+    <div>
+      <div class="studio-card" style="--card-accent:var(--amber);--card-accent-bg:var(--amber-bg);">
+        <div class="sc-header" data-bg="SECRET">
+          <div class="sc-icon" style="border-color:var(--amber);background:var(--amber-bg);font-size:26px;">🪙</div>
+          <div>
+            <div class="sc-eyebrow" style="color:var(--amber);">Top Secret · Guild Master Eyes Only</div>
+            <div class="sc-title">Today's Treasure Chest</div>
+            <div class="sc-sub">Fill the Expedition Meter to 100% to unlock</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="decode-box" id="decodeBox">
+            <div class="decode-locked">
+              <div style="font-size:48px;">🔒</div>
+              <div style="font-family:'Abril Fatface',serif;font-size:22px;letter-spacing:1px;color:var(--amber);">Treasure Chest Locked</div>
+              <div style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:var(--muted);line-height:1.75;max-width:280px;">
+                Complete all 20 relic quests to unlock your secret Treasure Chest.
+                <br><span style="color:var(--amber);font-weight:600;" id="coreProgress">0/20 relics collected.</span>
+              </div>
+            </div>
+            <div class="decode-revealed">
+              <div style="font-size:48px;">🎉</div>
+              <div style="font-family:'Abril Fatface',serif;font-size:20px;letter-spacing:1px;color:var(--green);">Treasure Chest Unlocked!</div>
+              <div style="font-family:'DM Sans',sans-serif;font-size:15px;font-weight:400;color:var(--text);line-height:1.75;max-width:320px;" id="dealText">Chest opened...</div>
+              <div style="font-family:'Oswald',sans-serif;font-size:16px;font-weight:700;letter-spacing:3px;color:#fff;background:var(--green);padding:10px 28px;border-radius:99px;margin-top:8px;box-shadow:0 4px 20px rgba(45,122,58,0.3);">QUEST COMPLETE ✓</div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;padding:14px;background:var(--amber-bg);border:1px dashed rgba(201,122,0,0.3);border-radius:var(--radius-sm);transition:background 0.45s,border-color 0.45s;">
+            <div style="font-family:'Oswald',sans-serif;font-size:8px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--amber-d);margin-bottom:8px;">🔐 Set Treasure Chest Reward (Guild Master / Parent)</div>
+            <div contenteditable="true" id="dealInput" style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;color:var(--text-2);outline:none;border-bottom:1px dashed var(--border);padding-bottom:2px;transition:color 0.45s,border-color 0.45s;">e.g. "Pizza night!" or "Cinema trip!" or "Pick tomorrow's adventure"</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total relics -->
+      <div class="studio-card" style="--card-accent:var(--green);--card-accent-bg:var(--green-bg);">
+        <div class="sc-header" data-bg="TOTAL" style="padding:14px 20px 10px;">
+          <div>
+            <div class="sc-eyebrow">Central Expedition HQ</div>
+            <div class="sc-title" style="font-size:18px;">Total Relics Collected</div>
+          </div>
+        </div>
+        <div class="sc-body" style="padding:14px 20px;">
+          <div style="display:flex;align-items:center;gap:20px;margin-bottom:14px;">
+            <div style="font-family:'Abril Fatface',serif;font-size:58px;line-height:1;color:var(--green);" id="totalCount">0</div>
+            <div>
+              <div style="font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">of 20 Total Relics</div>
+              <div class="sm-track" style="width:150px;">
+                <div class="sm-fill" id="totalBar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div style="text-align:center;padding:10px 6px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-2);transition:background 0.45s,border-color 0.45s;">
+              <div style="font-family:'Abril Fatface',serif;font-size:24px;color:var(--green);" id="totalPreshow">0</div>
+              <div style="font-family:'Oswald',sans-serif;font-size:8px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);">Dawn March</div>
+            </div>
+            <div style="text-align:center;padding:10px 6px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-2);transition:background 0.45s,border-color 0.45s;">
+              <div style="font-family:'Abril Fatface',serif;font-size:24px;color:var(--navy);" id="totalRehearsal">0</div>
+              <div style="font-family:'Oswald',sans-serif;font-size:8px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);">Training</div>
+            </div>
+            <div style="text-align:center;padding:10px 6px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-2);transition:background 0.45s,border-color 0.45s;">
+              <div style="font-family:'Abril Fatface',serif;font-size:24px;color:var(--rust);" id="totalWinddown">0</div>
+              <div style="font-family:'Oswald',sans-serif;font-size:8px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);">Nightfall</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right col -->
+    <div>
+      <!-- Token board -->
+      <div class="studio-card" style="--card-accent:var(--amber);--card-accent-bg:var(--amber-bg);">
+        <div class="sc-header" data-bg="RELICS">
+          <div>
+            <div class="sc-eyebrow" style="color:var(--amber);">Relic Token Board</div>
+            <div class="sc-title">Relic Collection Grid</div>
+            <div class="sc-sub">Tap to collect relics as you complete quests</div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="g-tokens" id="tokenGrid"></div>
+        </div>
+      </div>
+
+      <!-- Power trail -->
+      <div class="studio-card" style="--card-accent:var(--green);--card-accent-bg:var(--green-bg);">
+        <div class="sc-header" data-bg="INTEL" style="padding:14px 20px 10px;">
+          <div class="sc-icon" style="width:38px;height:38px;font-size:18px;">📡</div>
+          <div>
+            <div class="sc-eyebrow">Chest Intel</div>
+            <div class="sc-title" style="font-size:16px;">Expedition Energy Trail</div>
+          </div>
+        </div>
+        <div class="sc-body" style="padding:14px 20px;display:flex;flex-direction:column;gap:9px;" id="energyTrail">
+          <div style="background:var(--green-bg);border:1px solid rgba(45,122,58,0.15);border-radius:var(--radius-sm);padding:10px 12px;opacity:0.4;transition:opacity 0.4s,background 0.45s,border-color 0.45s;" id="trail-preshow">
+            <div style="font-family:'Oswald',sans-serif;font-size:8px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);margin-bottom:5px;">🌄 Phase I Fragment</div>
+            <div style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:300;color:var(--muted);filter:blur(4px);line-height:1.5;transition:filter 0.5s,color 0.45s;" id="frag-preshow">Complete dawn march quests to unlock...</div>
+          </div>
+          <div style="background:var(--navy-bg);border:1px solid rgba(28,58,110,0.15);border-radius:var(--radius-sm);padding:10px 12px;opacity:0.4;transition:opacity 0.4s,background 0.45s,border-color 0.45s;" id="trail-rehearsal">
+            <div style="font-family:'Oswald',sans-serif;font-size:8px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--navy);margin-bottom:5px;">⚔️ Phase II Fragment</div>
+            <div style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:300;color:var(--muted);filter:blur(4px);line-height:1.5;transition:filter 0.5s,color 0.45s;" id="frag-rehearsal">Complete training quests to unlock...</div>
+          </div>
+          <div style="background:var(--rust-bg);border:1px solid rgba(184,74,28,0.15);border-radius:var(--radius-sm);padding:10px 12px;opacity:0.4;transition:opacity 0.4s,background 0.45s,border-color 0.45s;" id="trail-winddown">
+            <div style="font-family:'Oswald',sans-serif;font-size:8px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--rust);margin-bottom:5px;">🏕 Phase III Fragment</div>
+            <div style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:300;color:var(--muted);filter:blur(4px);line-height:1.5;transition:filter 0.5s,color 0.45s;" id="frag-winddown">Complete nightfall quests to unlock...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ HALL OF HEROES ══════════ -->
+<div class="page" id="page-wall">
+
+  <div class="sec-label">🏆 Hall of Heroes — Distinguished Explorer Awards</div>
+
+  <!-- Explorer certificate -->
+  <div class="star-cert">
+    <div style="position:relative;z-index:1;">
+      <div style="font-family:'Oswald',sans-serif;font-size:9px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--amber-d);margin-bottom:12px;transition:color 0.45s;">Explorer's Guild™ · Young Adventurer Division · Official Citation</div>
+      <div style="font-size:48px;display:block;margin:0 auto 14px;animation:compassFloat 4s ease-in-out infinite;">🏅</div>
+      <div style="font-family:'Abril Fatface',serif;font-size:34px;letter-spacing:2px;color:var(--amber);margin-bottom:8px;">Platinum Explorer Award</div>
+      <div style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:var(--muted);margin-bottom:16px;transition:color 0.45s;">This award is presented to</div>
+      <div contenteditable="true" style="border-bottom:1px solid rgba(201,122,0,0.4);width:60%;max-width:260px;margin:0 auto 6px;min-height:40px;font-family:'Abril Fatface',serif;font-size:22px;text-align:center;color:var(--text);outline:none;transition:color 0.45s;"></div>
+      <div style="font-family:'Oswald',sans-serif;font-size:8px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:18px;transition:color 0.45s;">Explorer Name</div>
+      <div style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:var(--text-2);line-height:1.85;max-width:420px;margin:0 auto 22px;transition:color 0.45s;">In recognition of completing all 20 relic quests across all three phases — demonstrating extraordinary courage, discipline, and the true spirit of an Explorer's Guild™ adventurer.</div>
+      <div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:20px;">
+        <div style="text-align:center;">
+          <div contenteditable="true" style="border-bottom:1px solid var(--border);width:120px;min-height:28px;margin:0 auto 6px;font-family:'DM Sans',sans-serif;font-size:12px;outline:none;transition:border-color 0.45s;"></div>
+          <div style="font-family:'Oswald',sans-serif;font-size:8px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);transition:color 0.45s;">Guild Master Signature</div>
+        </div>
+        <div style="text-align:center;font-size:28px;align-self:flex-end;opacity:0.35;">🧭</div>
+        <div style="text-align:center;">
+          <div style="border-bottom:1px solid var(--border);width:120px;min-height:28px;margin:0 auto 6px;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted);transition:border-color 0.45s,color 0.45s;" id="certDate2"></div>
+          <div style="font-family:'Oswald',sans-serif;font-size:8px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);transition:color 0.45s;">Date of Quest</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Award grid -->
+  <div class="sec-label" style="margin-top:28px;">🎖 Explorer's Honours Collection</div>
+  <div class="g3">
+    <div class="award-chip" id="badge-1"><span class="ac-icon">🌄</span><div class="ac-name">Dawn Scout</div><div class="ac-sub">All dawn march quests</div></div>
+    <div class="award-chip" id="badge-2"><span class="ac-icon">🧠</span><div class="ac-name">Scholar Scout</div><div class="ac-sub">All knowledge quests</div></div>
+    <div class="award-chip" id="badge-3"><span class="ac-icon">🏠</span><div class="ac-name">Camp Keeper</div><div class="ac-sub">All camp duties</div></div>
+    <div class="award-chip" id="badge-4"><span class="ac-icon">🌙</span><div class="ac-name">Night Scout</div><div class="ac-sub">All nightfall quests</div></div>
+    <div class="award-chip" id="badge-5"><span class="ac-icon">🪙</span><div class="ac-name">Platinum Explorer</div><div class="ac-sub">All 20 relics collected</div></div>
+    <div class="award-chip" id="badge-6"><span class="ac-icon">🪙</span><div class="ac-name">Chest Opened</div><div class="ac-sub">Treasure chest unlocked</div></div>
+  </div>
+
+  <!-- Weekly streak -->
+  <div class="sec-label" style="margin-top:28px;">📅 Weekly Expedition Log</div>
+  <div class="studio-card" style="--card-accent:var(--amber);--card-accent-bg:var(--amber-bg);">
+    <div class="sc-body">
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:10px;">
+        <div style="text-align:center;" onclick="toggleDay(this)" data-on="0">
+          <div style="font-family:'Oswald',sans-serif;font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;transition:color 0.45s;">MON</div>
+          <div style="width:38px;height:38px;border:1.5px dashed var(--border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:16px;cursor:pointer;transition:all 0.25s;">🧭</div>
+        </div>
+        <div style="text-align:center;" onclick="toggleDay(this)" data-on="0">
+          <div style="font-family:'Oswald',sans-serif;font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;transition:color 0.45s;">TUE</div>
+          <div style="width:38px;height:38px;border:1.5px dashed var(--border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:16px;cursor:pointer;transition:all 0.25s;">🧭</div>
+        </div>
+        <div style="text-align:center;" onclick="toggleDay(this)" data-on="0">
+          <div style="font-family:'Oswald',sans-serif;font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;transition:color 0.45s;">WED</div>
+          <div style="width:38px;height:38px;border:1.5px dashed var(--border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:16px;cursor:pointer;transition:all 0.25s;">🧭</div>
+        </div>
+        <div style="text-align:center;" onclick="toggleDay(this)" data-on="0">
+          <div style="font-family:'Oswald',sans-serif;font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;transition:color 0.45s;">THU</div>
+          <div style="width:38px;height:38px;border:1.5px dashed var(--border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:16px;cursor:pointer;transition:all 0.25s;">🧭</div>
+        </div>
+        <div style="text-align:center;" onclick="toggleDay(this)" data-on="0">
+          <div style="font-family:'Oswald',sans-serif;font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;transition:color 0.45s;">FRI</div>
+          <div style="width:38px;height:38px;border:1.5px dashed var(--border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:16px;cursor:pointer;transition:all 0.25s;">🧭</div>
+        </div>
+        <div style="text-align:center;" onclick="toggleDay(this)" data-on="0">
+          <div style="font-family:'Oswald',sans-serif;font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;transition:color 0.45s;">SAT</div>
+          <div style="width:38px;height:38px;border:1.5px dashed var(--border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:16px;cursor:pointer;transition:all 0.25s;">🧭</div>
+        </div>
+        <div style="text-align:center;" onclick="toggleDay(this)" data-on="0">
+          <div style="font-family:'Oswald',sans-serif;font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;transition:color 0.45s;">SUN</div>
+          <div style="width:38px;height:38px;border:1.5px dashed var(--border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:16px;cursor:pointer;transition:all 0.25s;">🧭</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════ GUILD MASTER'S GUIDE ══════════ -->
+<div class="page" id="page-guide">
+
+  <div class="sec-label">📜 Guild Master's Guide — Classified Briefing</div>
+
+  <div class="studio-card" style="--card-accent:var(--amber);--card-accent-bg:var(--amber-bg);">
+    <div class="sc-header" data-bg="GUIDE">
+      <div class="sc-icon" style="border-color:var(--amber);background:var(--amber-bg);">📜</div>
+      <div>
+        <div class="sc-eyebrow" style="color:var(--amber);">Guild Master's Briefing · Classified</div>
+        <div class="sc-title">How to Run Explorer's Guild™</div>
+        <div class="sc-sub">Everything you need to launch your adventurer's day — in under 10 minutes</div>
+      </div>
+    </div>
+    <div class="sc-body">
+
+      <div class="intel-box" style="border-left-color:var(--amber);background:var(--amber-bg);border-color:rgba(201,122,0,0.2);">
+        <div class="intel-label" style="color:var(--amber-d);">⭐ Guild Master's Directive</div>
+        <div class="intel-text">You are the Guild Master — the adult who activates the adventurer's daily quests, monitors phase progress, and sets the day's Treasure Chest. Your energy sets the expedition. Use the language of the trail, not of instruction. A task issued is a quest waiting to be completed.</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:22px;">
+        <div>
+          <div style="font-family:'Abril Fatface',serif;font-size:18px;color:var(--text);margin-bottom:12px;border-bottom:1px solid var(--border);padding-bottom:8px;transition:color 0.45s,border-color 0.45s;">🧭 The Three Phases</div>
+          <div style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:300;color:var(--text-2);margin-bottom:8px;display:flex;align-items:flex-start;gap:8px;line-height:1.65;transition:color 0.45s;"><span style="color:var(--green);font-weight:600;">I.</span> Dawn March — 6 relics. Wake, eat, gear up, groom, pack. Morning readiness.</div>
+          <div style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:300;color:var(--text-2);margin-bottom:8px;display:flex;align-items:flex-start;gap:8px;line-height:1.65;transition:color 0.45s;"><span style="color:var(--navy);font-weight:600;">II.</span> Training Grounds — 8 relics. 4 knowledge quests + 4 camp duties. The day's core work.</div>
+          <div style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:300;color:var(--text-2);display:flex;align-items:flex-start;gap:8px;line-height:1.65;transition:color 0.45s;"><span style="color:var(--rust);font-weight:600;">III.</span> Base Camp Nightfall — 6 relics. Debrief, kit prep, refresh, teeth, screens off, bed.</div>
+        </div>
+        <div>
+          <div style="font-family:'Abril Fatface',serif;font-size:18px;color:var(--text);margin-bottom:12px;border-bottom:1px solid var(--border);padding-bottom:8px;transition:color 0.45s,border-color 0.45s;">🪙 The Treasure Chest System</div>
+          <div style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:300;color:var(--text-2);margin-bottom:8px;line-height:1.65;transition:color 0.45s;">Set today's secret Treasure Chest in the Expedition Meter tab before the day starts. Keep it classified. The explorer only unlocks it by completing all 20 quests.</div>
+          <div style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:300;color:var(--text-2);line-height:1.65;transition:color 0.45s;">Treasure Chests work best as experiences: a trip, a favourite meal, a film, extra free time, a creative adventure together. Make it something worth questing for.</div>
+        </div>
+      </div>
+
+      <div class="beat-divider">🧭</div>
+
+      <div style="font-family:'Abril Fatface',serif;font-size:18px;color:var(--text);margin-bottom:14px;transition:color 0.45s;">🗣 Guild Master's Script</div>
+
+      <div class="code-row">
+        <div class="code-box" style="border-color:rgba(184,74,28,0.18);background:var(--rust-bg);">
+          <div class="code-tag" style="color:var(--rust);">❌ Old-School Parent</div>
+          <div class="code-text">"Go brush your teeth or no screen time tonight."</div>
+        </div>
+        <div class="code-arrow">→</div>
+        <div class="code-box" style="border-color:rgba(45,122,58,0.18);background:var(--green-bg);">
+          <div class="code-tag" style="color:var(--green);">✅ Guild Master Activation</div>
+          <div class="code-text">"Adventurer — Quest N-04 is active. Field care protocol engaged. Two relics stand between you and the Treasure Chest reveal."</div>
+        </div>
+      </div>
+
+      <div class="code-row">
+        <div class="code-box" style="border-color:rgba(184,74,28,0.18);background:var(--rust-bg);">
+          <div class="code-tag" style="color:var(--rust);">❌ Old-School Parent</div>
+          <div class="code-text">"You still haven't done your homework."</div>
+        </div>
+        <div class="code-arrow">→</div>
+        <div class="code-box" style="border-color:rgba(45,122,58,0.18);background:var(--green-bg);">
+          <div class="code-tag" style="color:var(--green);">✅ Guild Master Activation</div>
+          <div class="code-text">"Guild records show Knowledge Quests T-01 and T-02 still await completion. The Expedition Meter cannot reach 100% without full quest submission."</div>
+        </div>
+      </div>
+
+      <div class="beat-divider">☀ / 🌙</div>
+
+      <div style="font-family:'Abril Fatface',serif;font-size:18px;color:var(--text);margin-bottom:14px;transition:color 0.45s;">🎨 Light &amp; Dark Mode</div>
+      <div style="background:var(--navy-bg);border:1px solid rgba(28,58,110,0.18);border-radius:var(--radius-sm);padding:14px 18px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:var(--text-2);line-height:1.75;transition:background 0.45s,border-color 0.45s,color 0.45s;">
+        Use the <strong style="color:var(--navy);">☀ / 🌙 toggle</strong> in the top-right of the navigation bar to switch between the warm parchment theme and the deep night-camp dark mode. Light mode is bright and energising — great for dawn march sessions. Dark mode is focused and immersive — perfect for late-night study or reading by lamplight.
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<script>
+// ── DATE ──
+const now = new Date();
+const ds = now.toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).toUpperCase();
+document.getElementById('hqDate').textContent = ds;
+if(document.getElementById('opDate')) document.getElementById('opDate').textContent = ds;
+if(document.getElementById('certDate2')) document.getElementById('certDate2').textContent = ds;
+
+// ── THEME TOGGLE ──
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function() {
+  const saved = localStorage.getItem('theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+
+// ── NAV ──
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const pg = document.getElementById('page-' + id);
+  if(pg) pg.classList.add('active');
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── RELIC CHARGE STATE ──
+const notes = { preshow:0, rehearsal:0, winddown:0 };
+const maxNotes = { preshow:6, rehearsal:8, winddown:6 };
+
+const preshowFrags = [
+  '',
+  'Trail lights on. The adventurer has risen...',
+  'Provisions loaded. The scout is fuelled and ready...',
+  'Gear on. Explorer identity confirmed...',
+  'Field-ready. Scout confidence rising...',
+  'Expedition pack sealed. Dawn march complete...',
+  'Phase I done! Expedition Meter charging to 30%...'
+];
+const rehearsalFrags = [
+  '',
+  'Number logic sharpening. Mind in focus...',
+  'Lore power upgraded. Language on point...',
+  'Discovery curiosity growing. New facts charted...',
+  'Custom quest recorded. Initiative on the log...',
+  'Quarters tidy. Camp operational...',
+  'Crew support complete. Team harmony up...',
+  'Supply pack sealed. Readiness: 100%...',
+  'Phase II done! Expedition Meter charging to 80%...'
+];
+const winddownFrags = [
+  '',
+  'Expedition log filed. Rest incoming...',
+  'Tomorrow\'s kit ready and prepped...',
+  'Systems refreshed. Full restoration complete...',
+  'Field care routine done. Looking sharp...',
+  'Signal blackout achieved. Silence held...',
+  'Scout recharging. Expedition Meter: 100%! Treasure Chest unlocked!'
+];
+
+function noteCharge(el, section, num) {
+  if(el.classList.contains('played')) return;
+  el.classList.add('played');
+  el.querySelector('.ss-check').textContent = '✓';
+  notes[section]++;
+  updateSection(section);
+  updateCore();
+  updateTrail(section);
+  checkAwards();
+  checkDeal();
+}
+
+function updateSection(s) {
+  const pct = Math.round((notes[s] / maxNotes[s]) * 100);
+  const pfx = s;
+  const bar = document.getElementById(pfx + 'Bar');
+  const cnt = document.getElementById(pfx + 'Count');
+  const pctEl = document.getElementById(pfx + 'Pct');
+  const rev = document.getElementById(pfx + 'Reveal');
+  if(bar) bar.style.width = pct + '%';
+  if(cnt) cnt.textContent = notes[s] + '/' + maxNotes[s];
+  if(pctEl) pctEl.textContent = pct + '%';
+  if(rev) {
+    const frags = s==='preshow' ? preshowFrags : s==='rehearsal' ? rehearsalFrags : winddownFrags;
+    const msg = frags[Math.min(notes[s], frags.length-1)];
+    rev.textContent = '🪙 ' + msg;
+  }
+}
+
+function updateCore() {
+  const total = notes.preshow + notes.rehearsal + notes.winddown;
+  const pct = Math.round((total / 20) * 100);
+  const tot = document.getElementById('totalCount');
+  const tbar = document.getElementById('totalBar');
+  const prog = document.getElementById('coreProgress');
+  const tp = document.getElementById('totalPreshow');
+  const tr = document.getElementById('totalRehearsal');
+  const tw = document.getElementById('totalWinddown');
+  if(tot) tot.textContent = total;
+  if(tbar) tbar.style.width = pct + '%';
+  if(prog) prog.textContent = total + '/20 relics collected.';
+  if(tp) tp.textContent = notes.preshow;
+  if(tr) tr.textContent = notes.rehearsal;
+  if(tw) tw.textContent = notes.winddown;
+}
+
+function updateTrail(s) {
+  const fragEl = document.getElementById('frag-' + s);
+  const trailEl = document.getElementById('trail-' + s);
+  if(fragEl && notes[s] > 0) {
+    const frags = s==='preshow' ? preshowFrags : s==='rehearsal' ? rehearsalFrags : winddownFrags;
+    fragEl.textContent = frags[Math.min(notes[s], frags.length-1)];
+    fragEl.style.filter = 'none';
+    if(trailEl) trailEl.style.opacity = '1';
+  }
+}
+
+function checkAwards() {
+  if(notes.preshow >= 6)   document.getElementById('badge-1').classList.add('earned');
+  if(notes.rehearsal >= 4) document.getElementById('badge-2').classList.add('earned');
+  if(notes.rehearsal >= 8) document.getElementById('badge-3').classList.add('earned');
+  if(notes.winddown >= 6)  document.getElementById('badge-4').classList.add('earned');
+  if(notes.preshow + notes.rehearsal + notes.winddown >= 20) document.getElementById('badge-5').classList.add('earned');
+}
+
+function checkDeal() {
+  const total = notes.preshow + notes.rehearsal + notes.winddown;
+  if(total >= 20) {
+    const box = document.getElementById('decodeBox');
+    if(box && !box.classList.contains('unlocked')) {
+      box.classList.add('unlocked');
+      const inp = document.getElementById('dealInput');
+      const txt = document.getElementById('dealText');
+      if(txt) txt.textContent = inp && inp.textContent.trim() ? inp.textContent.trim() : '🎉 All 20 quests complete! Explorer\'s Guild™ expedition done — speak to your Guild Master to claim your Treasure Chest reward!';
+      document.getElementById('badge-5').classList.add('earned');
+      document.getElementById('badge-6').classList.add('earned');
+    }
+  }
+}
+
+// ── RELIC TOKENS ──
+const tokenItems = [
+  {i:'🧭','l':'Compass'},{i:'⚔️','l':'Sword'},{i:'🗺','l':'Map'},{i:'🏔','l':'Peak'},
+  {i:'🌿','l':'Herb'},{i:'🔭','l':'Scope'},{i:'🪨','l':'Stone'},{i:'🦅','l':'Eagle'},
+  {i:'🏹','l':'Arrow'},{i:'🌟','l':'Star'},{i:'💫','l':'Spark'},{i:'🏆','l':'Trophy'},
+  {i:'🪙','l':'Relic'},{i:'🔦','l':'Torch'},{i:'🎯','l':'Target'},{i:'🌙','l':'Moon'},
+  {i:'⭐','l':'Guide'},{i:'🌊','l':'River'},{i:'🌋','l':'Volcano'},{i:'🦁','l':'Lion'}
+];
+const tg = document.getElementById('tokenGrid');
+if(tg) {
+  tokenItems.forEach(item => {
+    const t = document.createElement('div');
+    t.className = 'music-token';
+    t.innerHTML = `<div class="mt-icon">${item.i}</div><div class="mt-label">${item.l}</div>`;
+    t.onclick = () => t.classList.toggle('collected');
+    tg.appendChild(t);
+  });
+}
+
+// ── MORALE CHECK / MOOD ──
+function setMood(el) {
+  document.querySelectorAll('.mood-cell').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── WEEKLY TRACKER ──
+function toggleDay(el) {
+  const circle = el.querySelector('div:last-child');
+  const on = el.getAttribute('data-on') === '1';
+  if(on) {
+    circle.style.background = '';
+    circle.style.borderColor = '';
+    circle.style.borderStyle = 'dashed';
+    circle.textContent = '🧭';
+    el.setAttribute('data-on','0');
+  } else {
+    circle.style.background = 'var(--amber-bg)';
+    circle.style.borderColor = 'var(--amber)';
+    circle.style.borderStyle = 'solid';
+    circle.textContent = '✓';
+    el.setAttribute('data-on','1');
+  }
+}
+</script>
+</body>
+</html>
